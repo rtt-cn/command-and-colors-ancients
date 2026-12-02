@@ -1,0 +1,136 @@
+/* CCA 模块样式（程序化绘制） */
+#mapwrap { overflow: hidden; }
+#map { position: relative; }
+#map svg { display: block; background: #cfc6a8; }
+#map .placeholder { color: #5a5442; }
+
+/* 六角格：图片地形之上只保留点击/高亮层 */
+.cca-hex { fill: transparent; stroke: rgba(40,32,16,.16); stroke-width: 1; }
+.cca-hex.terrain-forest { fill: #7f9a4a; }
+.cca-hex.terrain-hill { fill: #cbb083; }
+.cca-hex.terrain-steep { fill: #b58a5a; }
+.cca-hex.terrain-impassable { fill: #7c6b55; }
+.cca-hex.terrain-marsh { fill: #6fa7a0; }
+.cca-hex.terrain-river { fill: #6f9fc7; }
+.cca-hex.terrain-sea { fill: #5d8fb5; }
+.cca-hex.terrain-camp { fill: #c78bc4; }
+.cca-hex.terrain-broken { fill: #b9ac8d; }
+.cca-hex.terrain-ditch { fill: #9c9484; }
+.cca-hex.terrain-ford { fill: #86b3cf; }
+
+.cca-hex.hl-candidate { stroke: #1b6fd0; stroke-width: 3; }
+.cca-hex.hl-activated { stroke: #d8a400; stroke-width: 3; }
+.cca-hex.hl-reach { fill: rgba(40, 120, 220, 0.28); }
+.cca-hex.hl-attack { fill: rgba(215, 45, 35, 0.30); stroke: #d72d23; stroke-width: 3; }
+.cca-hex.hl-moving { stroke: #e0b400; stroke-width: 4; }
+.cca-hex.hl-target { stroke: #ff4a3a; stroke-width: 4; animation: cca-pulse 0.9s infinite alternate; }
+@keyframes cca-pulse { from { opacity: .55 } to { opacity: 1 } }
+
+/* 算子 */
+.cca-unit { cursor: pointer; }
+.cca-unit rect.body { stroke: #2a2418; stroke-width: 2; rx: 6; }
+.cca-unit text { pointer-events: none; font-family: Georgia, "Times New Roman", serif; }
+.cca-unit text.label { font-weight: bold; fill: #fff; }
+.cca-unit text.name { fill: #f5efdc; font-size: 9px; }
+.cca-unit.leader rect.body { stroke: #b8860b; stroke-width: 3; }
+.cca-unit.attacked { opacity: 0.55; }
+.cca-unit.activated rect.body { stroke: #ffd34d; stroke-width: 3; }
+
+/* 状态栏/手牌 */
+#cca_bar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 500; max-width: 94vw; box-sizing: border-box;
+	background: rgba(20, 22, 16, .9); border: 1px solid #534d38; border-radius: 10px; padding: 6px 12px 8px; color: #e8dfc2; box-shadow: 0 4px 18px rgba(0,0,0,.6); }
+#cca_status { font-size: 12px; color: #e8c56a; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: grab; touch-action: none; }
+#cca_bar.dragging, #cca_bar.dragging #cca_status { cursor: grabbing; }
+#cca_hand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.cca-card { width: 92px; height: 128px; border-radius: 8px; border: 1px solid #8a7b55; background: linear-gradient(160deg,#3b3a2c,#24241b);
+	box-sizing: border-box; padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; color: #f1e7c8; user-select: none; }
+.cca-card.zone-left { border-top: 5px solid #6f9fc7; }
+.cca-card.zone-right { border-top: 5px solid #c76f6f; }
+.cca-card.zone-center { border-top: 5px solid #c7b06f; }
+.cca-card .cname { font-size: 12px; font-weight: bold; line-height: 1.2; }
+.cca-card .ctext { font-size: 9px; line-height: 1.25; opacity: .85; overflow: hidden; }
+.cca-card.dim { opacity: .45; cursor: default; }
+
+#cca_cardtip { position: fixed; left: 50%; bottom: 160px; transform: translateX(-50%); z-index: 700; display: none;
+	background: #23241b; border: 2px solid #a8945a; border-radius: 12px; padding: 14px 16px; color: #f1e7c8; box-shadow: 0 12px 34px rgba(0,0,0,.85); pointer-events: none; }
+#cca_cardtip .tip-card { width: 230px; min-height: 280px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+	border-top: 7px solid #c7b06f; padding-top: 10px; }
+#cca_cardtip .tip-card.zone-left { border-top-color: #6f9fc7; }
+#cca_cardtip .tip-card.zone-right { border-top-color: #c76f6f; }
+#cca_cardtip .cname { font-size: 20px; font-weight: bold; line-height: 1.25; }
+#cca_cardtip .ctext { font-size: 13px; line-height: 1.55; white-space: normal; }
+#cca_cardtip .czone { margin-top: auto; padding-top: 8px; border-top: 1px solid #5b5644; font-size: 11px; color: #c9bb8e; text-align: center; }
+
+/* 侧栏（与 CCN 同步：白底分区、双方色、紧凑排版） */
+aside { display: flex; flex-direction: column; }
+aside > #roles, #cca_banners, #cca_combatlog, #cca_turninfo, #cca_objectives { flex: 0 0 auto; }
+aside > #log { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#cca_turninfo { padding: 4px 8px 5px; font-size: 12px; line-height: 1.5; color: #4a4434; background: #ffffff; border-bottom: 1px solid #9998; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cca_turninfo b { color: #5a4631; }
+.cca-panel-title { font-weight: bold; color: #5a4631; font-size: 12px; margin-bottom: 2px; letter-spacing: .5px; }
+#cca_banners { padding: 4px 8px 6px; border-bottom: 1px solid #9998; background: #ffffff; font-size: 12px; }
+#cca_banners .row { display: flex; align-items: center; gap: 6px; margin: 2px 0; line-height: 1.5; }
+#cca_banners .army { min-width: 84px; }
+#cca_banners .s1 .army { color: #8a5a2b; font-weight: bold; }
+#cca_banners .s2 .army { color: #3d5f85; font-weight: bold; }
+#cca_banners .track { flex: 1; height: 7px; background: #e6e0d2; border-radius: 4px; overflow: hidden; }
+#cca_banners .s1 .fill { background: #9a6b32; }
+#cca_banners .s2 .fill { background: #4e6f92; }
+#cca_banners .num { font-variant-numeric: tabular-nums; color: #5a5444; }
+#cca_objectives { display: none; padding: 4px 8px 6px; font-size: 11px; line-height: 1.5; color: #4a4434; border-bottom: 1px solid #9998; background: #ffffff; max-height: 96px; overflow-y: auto; }
+#cca_objectives .ruletext { white-space: pre-wrap; }
+#cca_combatlog { padding: 4px 8px 6px; font-size: 12px; line-height: 1.5; border-bottom: 1px solid #9998; background: #ffffff; max-height: 140px; overflow-y: auto; }
+#cca_combatlog .title { font-weight: bold; color: #5a4631; }
+#cca_combatlog .cl-line { padding: 1px 0; }
+#cca_combatlog .s1 { color: #8a5a2b; font-weight: bold; }
+#cca_combatlog .s2 { color: #3d5f85; font-weight: bold; }
+#cca_combatlog .dice { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0; }
+#cca_combatlog .die { width: 18px; height: 18px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; }
+.die-light { background: #4f9a4f; }
+.die-medium { background: #4a6fc4; }
+.die-heavy { background: #b03a30; }
+.die-leader { background: #8a6a2a; }
+.die-flag { background: #777; }
+.die-sword { background: #333; }
+#log .cca-log-turn { text-align: center; font-weight: bold; font-size: 12px; color: #f5efdd; background: #5a5444; padding: 3px 4px; margin: 4px 0; letter-spacing: 1px; }
+#log .cca-log-turn.s1 { background: #8a5a2b; color: #fff4dd; }
+#log .cca-log-turn.s2 { background: #4e6f92; color: #f0f6ff; }
+#log .cca-log-s1 { border-left: 3px solid rgba(138, 90, 43, 0.55); padding-left: 5px; }
+#log .cca-log-s2 { border-left: 3px solid rgba(78, 111, 146, 0.55); padding-left: 5px; }
+#log .cca-log-card { color: #7a5a1e; font-weight: bold; }
+#log .cca-log-card:hover { color: #a47a2e; }
+#log .cca-log-dice { display: inline-flex; gap: 2px; vertical-align: middle; margin-left: 3px; }
+#log .cca-log-dice .die { width: 20px; height: 20px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+body.cca-s1-turn header { background-color: #d9c3a3; }
+body.cca-s2-turn header { background-color: #b8c6d6; }
+#role_Side_1 { background-color: #eadcc4; }
+#role_Side_2 { background-color: #dbe4ee; }
+body.cca-s1-turn #role_Side_1 { background-color: #d9c3a3; }
+body.cca-s2-turn #role_Side_2 { background-color: #b8c6d6; }
+
+/* 工具栏与说明面板（与 CCN 同步） */
+#toolbar button { width: 40px; height: 40px; padding: 0; }
+#toolbar button img { height: 30px; width: 30px; padding: 3px; }
+#toolbar button.active { background: #d9c3a3; border-radius: 6px; box-shadow: inset 0 0 0 2px #8a5a2b; }
+#cca_help_overlay { position: fixed; inset: 0; z-index: 800; display: none; align-items: center; justify-content: center; background: rgba(10, 8, 4, 0.55); }
+.cca-help-box { background: #ffffff; color: #2a2418; width: min(900px, 92vw); max-height: 86vh; overflow: auto; border-radius: 10px; padding: 16px 20px; box-shadow: 0 16px 50px rgba(0,0,0,.6); font-size: 12px; line-height: 1.55; }
+.cca-help-box h2 { font-size: 15px; color: #5a4631; margin: 12px 0 6px; letter-spacing: .5px; }
+.cca-help-close { float: right; border: 1px solid #8a7b55; background: #f5efe0; color: #4a3a18; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.cca-help-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.cca-help-table th { text-align: left; background: #efe7d6; color: #5a4631; padding: 3px 5px; border-bottom: 1px solid #c9bfa8; }
+.cca-help-table td { padding: 3px 5px; border-bottom: 1px solid #eee5d2; vertical-align: top; }
+.cca-unit { cursor: pointer; }
+.cca-unit:hover rect.body { filter: brightness(1.1); }
+
+/* 移动端 */
+body.cca-mobile #cca_bar { left: 4px; right: 4px; bottom: 4px; transform: none; max-width: none; padding: 5px 8px 7px; }
+body.cca-mobile #cca_status { font-size: 11px; cursor: default; }
+body.cca-mobile #cca_hand { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
+body.cca-mobile .cca-card { width: 64px; height: 92px; flex: 0 0 auto; padding: 4px; }
+body.cca-mobile .cca-card .cname { font-size: 10px; }
+body.cca-mobile .cca-card .ctext { display: none; }
+body.cca-mobile #cca_cardtip { bottom: 110px; padding: 10px 12px; max-width: 86vw; }
+body.cca-mobile #cca_cardtip .tip-card { width: min(230px, 78vw); min-height: 240px; }
+body.cca-mobile #cca_cardtip .cname { font-size: 18px; }
+body.cca-mobile #cca_cardtip .ctext { font-size: 12px; }
+body.cca-mobile aside { width: 190px; }

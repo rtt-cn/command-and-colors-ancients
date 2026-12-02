@@ -1,0 +1,767 @@
+{
+ "cls": "fn",
+ "name": "Telamon - 225 BC",
+ "sides": {
+  "1": {
+   "army": "Gaul",
+   "plural": "Gauls",
+   "adj": "Gallic",
+   "hand": 5,
+   "banners": 8,
+   "flags": {
+    "f": true
+   }
+  },
+  "2": {
+   "army": "Rome",
+   "plural": "Romans",
+   "adj": "Roman",
+   "hand": 6,
+   "banners": 8,
+   "flags": {
+    "b": true
+   }
+  }
+ },
+ "first": 2,
+ "units": [
+  {
+   "side": 1,
+   "hex": "5,5",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "5,8",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "4,2",
+   "type": "barbarian_light_chariot",
+   "blocks": 3,
+   "name": "Barbarian Light Chariot"
+  },
+  {
+   "side": 1,
+   "hex": "4,3",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "4,3",
+   "leader": "Concolitanus",
+   "blocks": 1
+  },
+  {
+   "side": 1,
+   "hex": "4,5",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "4,6",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 1,
+   "hex": "4,7",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 1,
+   "hex": "4,8",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "4,9",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 1,
+   "hex": "4,9",
+   "leader": "Aneroestes",
+   "blocks": 1
+  },
+  {
+   "side": 1,
+   "hex": "4,10",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 1,
+   "hex": "4,11",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 1,
+   "hex": "3,2",
+   "type": "barbarian_light_chariot",
+   "blocks": 3,
+   "name": "Barbarian Light Chariot"
+  },
+  {
+   "side": 1,
+   "hex": "3,5",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 1,
+   "hex": "3,7",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 1,
+   "hex": "3,9",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,2",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,4",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,5",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "8,6",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,7",
+   "type": "heavy_infantry",
+   "blocks": 4,
+   "name": "Heavy Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,8",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "8,9",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "7,1",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "7,2",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "7,2",
+   "leader": "Regulus",
+   "blocks": 1
+  },
+  {
+   "side": 2,
+   "hex": "7,8",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "1,4",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "1,7",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "1,10",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "0,4",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "0,4",
+   "leader": "Leader",
+   "blocks": 1
+  },
+  {
+   "side": 2,
+   "hex": "0,5",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "0,7",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "0,8",
+   "type": "heavy_infantry",
+   "blocks": 4,
+   "name": "Heavy Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "0,8",
+   "leader": "Papus",
+   "blocks": 1
+  },
+  {
+   "side": 2,
+   "hex": "0,9",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "0,10",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "0,11",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  }
+ ],
+ "tiles": [
+  {
+   "hex": "0,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,12",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "1,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "2,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,12",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "3,0",
+   "terrain": "hill"
+  },
+  {
+   "hex": "3,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "4,0",
+   "terrain": "hill"
+  },
+  {
+   "hex": "4,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,12",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "5,0",
+   "terrain": "hill"
+  },
+  {
+   "hex": "5,1",
+   "terrain": "hill"
+  },
+  {
+   "hex": "5,2",
+   "terrain": "hill"
+  },
+  {
+   "hex": "5,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "6,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,1",
+   "terrain": "hill"
+  },
+  {
+   "hex": "6,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,3",
+   "terrain": "hill"
+  },
+  {
+   "hex": "6,4",
+   "terrain": "hill"
+  },
+  {
+   "hex": "6,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "6,12",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "7,0",
+   "terrain": "hill"
+  },
+  {
+   "hex": "7,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,10",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "7,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "8,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,10",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "8,11",
+   "terrain": "seacoast"
+  },
+  {
+   "hex": "8,12",
+   "terrain": "seacoast"
+  }
+ ],
+ "edges": [],
+ "dynamic": [],
+ "hooks": [
+  "onPhase"
+ ],
+ "stackFixes": [],
+ "rules": "Special Rules: Hill Control was crucial to this battle.  At the end of each player turn, check for hill control a. If one side has more units occupying hill hexes than the other side, that player gains two   Victory Banners.  That player keeps the two Victory Banners unitl:   1) The other player has more units on hill hexes at the end of a player turn (current player with   the two hill Victory Banners loses them; the other player gains two Hill Victory Banners), or   2) Both players have the same number of units occupying hill hexes, or no units occupying hill hexes   (current player with the two hill Victory Banners loses them; the other player does not receive them b. Hill hexes must be occupied to count toward control.  If a unit leaves a hill hex vacant for any   reason, that hex does not count toward control. c. It is possible for control to shift several times during a battle, having a major effect on each   side's Victory Banner totals each time control shifts Important note: Each army must retreat and/or evade toward its side of the battlefield.  The Gallic Army and Regulus's Roman army have the potential to block each other's retreat routes.",
+ "dir": "43",
+ "group": "第二扩展（2nd Expansion）"
+}

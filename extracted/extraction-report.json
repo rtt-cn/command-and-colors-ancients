@@ -1,0 +1,17 @@
+{
+ "scenarios": 64,
+ "units": 2160,
+ "terrain": 720,
+ "ramparts": 64,
+ "missingMeta": [],
+ "scenariosWithRules": 41,
+ "stackFixes": [
+  {
+   "scenario": "Crimissos River - 341 BC",
+   "from": "6,9",
+   "to": "6,10",
+   "type": "heavy_infantry",
+   "side": 1
+  }
+ ]
+}

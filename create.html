@@ -1,0 +1,376 @@
+<style>
+div.logo img { max-width: 174px; height: auto; }
+/* CCA 剧本选择器：两级按钮 + 随机 + 真实地形缩略图（与 CCN 同款交互） */
+.cca_picker { display: flex; gap: 20px; align-items: flex-start; margin: 14px 0; clear: both; }
+div.logo { margin-bottom: 10px; }
+.cca_thumb_nav { display: flex; align-items: center; gap: 4px; margin-top: 68px; }
+.cca_thumb_box { flex: 0 0 auto; border: 1px solid #cfc7b5; border-radius: 8px; padding: 6px; background: #faf7ef; }
+.cca_thumb_box svg { display: block; width: 480px; height: auto; }
+#cca_thumb { min-height: 40px; color: #8a8374; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cca_arrow { width: 36px; height: 64px; flex: 0 0 auto; cursor: pointer; display: flex; align-items: center; justify-content: center;
+	border: 1px solid #b0a890; border-radius: 7px; background: #f4f0e6; color: #4a4436; transition: background .15s, color .15s, border-color .15s; }
+.cca_arrow:hover { background: #e6e0cf; color: #8a5a2b; border-color: #8f8668; }
+.cca_arrow svg { width: 22px; height: 22px; display: block; }
+.cca_controls { flex: 1 1 auto; min-width: 320px; }
+.cca_pick_row { margin: 10px 0; }
+.cca_pick_label { font-weight: bold; color: #5a5345; margin-bottom: 8px; font-size: 14px; }
+.cca_pick_btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.cca_pick_btn { padding: 8px 14px; border: 1px solid #b0a890; border-radius: 7px; background: #f4f0e6; color: #4a4436; cursor: pointer;
+	font-size: 14px; line-height: 1.35; transition: background .15s, color .15s, border-color .15s; }
+.cca_pick_btn:hover { background: #e6e0cf; border-color: #8f8668; }
+.cca_pick_btn.sel { background: #8a5a2b; border-color: #8a5a2b; color: #fff; }
+#cca_rand { padding: 8px 16px; font-size: 14px; cursor: pointer; border: 1px solid #8a5a2b; border-radius: 7px; background: #8a5a2b; color: #fff; }
+#cca_rand:hover { background: #744a22; }
+#cca_pick_hint { color: #8a8374; font-size: 13px; margin: 8px 0 0; }
+#cca_pick_details { margin-top: 8px; padding: 8px 10px; border: 1px solid #d7cfbc; border-radius: 7px; background: #fbf8f1; font-size: 12px; line-height: 1.55; color: #3f3a2e; }
+#cca_pick_details .dt { font-weight: bold; color: #5a4631; font-size: 13px; }
+#cca_pick_details .armies { margin: 3px 0; }
+#cca_pick_details .s1 { color: #8a5a2b; font-weight: bold; }
+#cca_pick_details .s2 { color: #3d5f85; font-weight: bold; }
+#cca_pick_details .rules { margin-top: 4px; color: #555; max-height: 90px; overflow-y: auto; white-space: pre-wrap; }
+
+@media (max-width: 760px) {
+	article, article.wide { max-width: 100vw; padding: 6px 10px; box-sizing: border-box; }
+	.cca_picker { flex-direction: column; align-items: stretch; gap: 10px; }
+	.cca_thumb_nav { margin-top: 4px; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 4px; }
+	.cca_thumb_box { width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; }
+	.cca_thumb_box svg { width: 100% !important; height: auto; max-width: 100%; margin: 0 auto; }
+	.cca_controls { min-width: 0; width: 100%; box-sizing: border-box; }
+	.cca_arrow { width: 32px; height: 48px; }
+	.cca_pick_btn { font-size: 13px; padding: 7px 11px; }
+}
+</style>
+
+<div class="cca_picker">
+	<div class="cca_thumb_nav">
+		<button type="button" id="cca_prev" class="cca_arrow" title="上一个剧本"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 4.5 L7 12 L14.5 19.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+		<div class="cca_thumb_box"><div id="cca_thumb">地图预览加载中…</div></div>
+		<button type="button" id="cca_next" class="cca_arrow" title="下一个剧本"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 4.5 L17 12 L9.5 19.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+	</div>
+	<div class="cca_controls">
+		<div class="cca_pick_row">
+			<div class="cca_pick_label">① 选择剧本大类</div>
+			<div class="cca_pick_btns" id="cca_group_btns"></div>
+		</div>
+		<div class="cca_pick_row" id="cca_scene_row">
+			<div class="cca_pick_label">② 选择剧本&nbsp;&nbsp;<button type="button" id="cca_rand" title="随机选择一个剧本">🎲 随机</button></div>
+			<div class="cca_pick_btns" id="cca_scene_btns"></div>
+		</div>
+		<p id="cca_pick_hint"></p>
+		<div id="cca_pick_details"></div>
+	</div>
+</div>
+
+<input type="hidden" name="scenario" id="cca_scenario_val">
+
+<script>
+(function () {
+	var art = document.querySelector('article')
+	if (art) art.classList.add('wide')
+
+	var sel = document.querySelector('select[name="scenario"]')
+	if (!sel) return
+
+	var groups = []
+	var flat = []
+	var ogs = sel.querySelectorAll('optgroup')
+	if (ogs.length) {
+		ogs.forEach(function (og) {
+			var opts = []
+			og.querySelectorAll('option').forEach(function (o) { opts.push({ v: o.value, t: o.textContent }) })
+			groups.push({ label: og.label, opts: opts })
+		})
+	} else {
+		var fs = []
+		sel.querySelectorAll('option').forEach(function (o) { fs.push({ v: o.value, t: o.textContent }) })
+		groups.push({ label: '剧本', opts: fs })
+	}
+	if (!groups.length) return
+	groups.unshift({ label: '推荐', opts: [
+		{ v: 'Cannae - 216 BC', t: '坎尼会战（经典包围战）' },
+		{ v: 'Zama - 202 BC', t: '扎马会战（汉尼拔 vs 西庇阿）' },
+		{ v: 'Hydaspes - 326 BC', t: '海达斯佩斯河（亚历山大 vs 印度）' },
+		{ v: 'River Sabis - 57 BC', t: '萨比斯河（凯撒 vs 比利时）' }
+	]})
+	flat = groups.reduce(function (a, g) { return a.concat(g.opts) }, [])
+
+	sel.disabled = true
+	sel.style.display = 'none'
+	if (sel.parentNode && sel.parentNode.tagName === 'P') sel.parentNode.style.display = 'none'
+	var hid = document.getElementById('cca_scenario_val')
+	var current = sel.value || flat[0].v
+	hid.value = current
+
+	var gbox = document.getElementById('cca_group_btns')
+	var sbox = document.getElementById('cca_scene_btns')
+	var sceneRow = document.getElementById('cca_scene_row')
+	var thumb = document.getElementById('cca_thumb')
+	var hint = document.getElementById('cca_pick_hint')
+	var details = document.getElementById('cca_pick_details')
+	var curGroup = 0
+	var dirMap = null
+	var mapCache = {}
+
+	var APP_BASE = (function () {
+		var p = location.pathname
+		if (p.indexOf('/create/') >= 0) {
+			var parts = p.split('/')
+			var tIdx = parts.indexOf('create')
+			var out = parts.slice(0, tIdx)
+			if (parts[tIdx + 1]) out.push(parts[tIdx + 1])
+			return out.join('/') + '/'
+		}
+		var m = p.match(/^(\/.*\/)[^/]+$/)
+		return m ? m[1] : '/'
+	})()
+
+	fetch(APP_BASE + 'extracted/scenario-groups.json')
+		.then(function (r) { return r.json() })
+		.then(function (d) { dirMap = d.dirByDisplay; refreshThumb() })
+		.catch(function () { })
+
+	// ---- 地形图片（与游戏内一致）----
+	var IMG = APP_BASE + 'images_organized/地形/'
+	var TERRAIN_IMG = {
+		'open terrain': '平地.png', 'forest': 'Tile_Forest.png', 'hill': 'Tile_Hill.png',
+		'steep hill': 'Tile_HillRugged.png', 'impassable hill': 'Tile_HillRugged.png',
+		'marsh': '湿地.png', 'lake': '湖.png', 'seacoast': '湖.png',
+		'fortified camp': 'Tile_WalledFarm.png', 'broken ground': 'Tile_SandQuarry.png',
+		'ditch': '平地.png', 'river': '平地.png', 'fordable river': '平地.png',
+		'fordable river (no reductions)': '平地.png',
+	}
+	var RIVER_IMG = { straight: '直河.png', bend: '弯河.png', source: '河流源头.png', branch: '河叉.png' }
+	var RIVER_FORD_IMG = { straight: '渡口.png', bend: '弯道渡口.png', source: '河流源头.png', branch: '河叉.png' }
+	var TERRAIN_BASE = {
+		'open terrain': '#a9c46e', 'forest': '#6f8f3f', 'hill': '#c8b080', 'steep hill': '#8a6f4a',
+		'impassable hill': '#7a6244', 'marsh': '#6fa7a0', 'lake': '#6f9fc7', 'seacoast': '#6f9fc7',
+		'river': '#a9c46e', 'fordable river': '#a9c46e', 'fordable river (no reductions)': '#a9c46e',
+		'fortified camp': '#c8a06a', 'broken ground': '#b9ac8d', 'ditch': '#a9c46e',
+	}
+	var OPEN = { straight: [0, 180], bend: [0, 240], source: [0], branch: [0, 120, 240] }
+	var RIV = { 'river': 1, 'fordable river': 1, 'fordable river (no reductions)': 1 }
+	function isRiv(t) { return !!RIV[t] }
+	function isFord(t) { return t === 'fordable river' || t === 'fordable river (no reductions)' }
+
+	function thumbSVG(m) {
+		var R = 26, CD = Math.sqrt(3) * R, RD = 1.5 * R, OFF = R + 4
+		var W = OFF * 2 + 12 * CD + CD / 2, H = OFF * 2 + 8 * RD + R
+		var ct = function (r, c) { return { x: OFF + c * CD + (r % 2) * CD / 2, y: OFF + r * RD } }
+		function nbrs(r, c) {
+			var d = r % 2 === 1 ? [[0,-1],[0,1],[-1,0],[1,0],[-1,1],[1,1]] : [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1]]
+			var out = []
+			for (var i = 0; i < d.length; i++) {
+				var nr = r + d[i][0], nc = c + d[i][1]
+				var h = nr + ',' + nc
+				if (!tiles[h]) continue
+				if (nr < 0 || nr > 8 || nc < 0 || nc > 12 || (nr % 2 === 1 && nc === 12)) continue
+				out.push([nr, nc])
+			}
+			return out
+		}
+		var tiles = {}
+		var tileList = []
+		;(m.tiles || []).forEach(function (t) {
+			var rc = t.hex.split(',').map(Number)
+			t.row = rc[0]; t.col = rc[1]
+			tiles[t.hex] = t.terrain
+			tileList.push(t)
+		})
+		var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '">'
+		s += '<rect width="100%" height="100%" fill="#cfc6a8"/>'
+		// 底色 + 地形图
+		tileList.forEach(function (t) {
+			var p = ct(t.row, t.col)
+			s += '<polygon points="' + hexPts(p.x, p.y, R) + '" fill="' + (TERRAIN_BASE[t.terrain] || '#a9c46e') + '"/>'
+			var f = TERRAIN_IMG[t.terrain] || '平地.png'
+			if (t.terrain === 'marsh') {
+				for (var wi = 0; wi < 3; wi++) {
+					var wy = p.y - 9 + wi * 8
+					s += '<path d="M ' + (p.x - 14).toFixed(1) + ' ' + wy.toFixed(1) + ' q 4 -4 7 0 t 7 0 t 7 0" fill="none" stroke="#3f6f68" stroke-width="1.6" opacity="0.75"/>'
+				}
+			} else {
+				s += '<image href="' + IMG + encodeURIComponent(f) + '" x="' + (p.x - CD / 2).toFixed(1) + '" y="' + (p.y - R).toFixed(1) + '" width="' + CD.toFixed(1) + '" height="' + (2 * R).toFixed(1) + '" preserveAspectRatio="none"/>'
+			}
+		})
+		// 河流（与游戏内相同的旋转算法）
+		var infos = {}
+		function angle(a, b) { return ((Math.round(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI / 60) * 60) % 360 + 360) % 360 }
+		for (var hex in tiles) {
+			if (!isRiv(tiles[hex])) continue
+			var rc = hex.split(',').map(Number)
+			var a = ct(rc[0], rc[1]), angs = []
+			nbrs(rc[0], rc[1]).forEach(function (n) {
+				if (!isRiv(tiles[n[0] + ',' + n[1]])) return
+				var d = angle(a, ct(n[0], n[1]))
+				if (angs.indexOf(d) < 0) angs.push(d)
+			})
+			angs.sort(function (x, y) { return x - y })
+			var deg = angs.length
+			var shape = deg === 1 ? 'source' : deg === 2 ? ((angs[1] - angs[0] + 360) % 360 === 180 ? 'straight' : 'bend') : 'branch'
+			infos[hex] = { r: rc[0], c: rc[1], angs: angs, shape: shape, rot: 0, ford: isFord(tiles[hex]) }
+		}
+		for (var it = 0; it < 8; it++) {
+			for (var hx in infos) {
+				var info = infos[hx], aa = ct(info.r, info.c), as = [], at = {}
+				nbrs(info.r, info.c).forEach(function (n) {
+					var ninfo = infos[n[0] + ',' + n[1]]
+					if (!ninfo) return
+					var d = angle(aa, ct(n[0], n[1]))
+					if (it === 0) { as.push(d); at[d] = ninfo.shape === 'straight'; return }
+					var back = (d + 180) % 360
+					var opens = OPEN[ninfo.shape].map(function (o) { return (o + (ninfo.rot || 0)) % 360 })
+					if (opens.indexOf(back) >= 0) { as.push(d); at[d] = ninfo.shape === 'straight' }
+				})
+				var opens = OPEN[info.shape]
+				var bs = -1, best = []
+				for (var rot = 0; rot < 360; rot += 60) {
+					var sc = opens.filter(function (o) { return as.indexOf((o + rot) % 360) >= 0 }).length
+					if (sc > bs) { bs = sc; best = [rot] } else if (sc === bs) best.push(rot)
+				}
+				var pickRot = best[0]
+				if (best.length > 1 && it > 0) {
+					var b2 = -1
+					best.forEach(function (rot2) {
+						var ro = opens.map(function (o) { return (o + rot2) % 360 })
+						var st = ro.filter(function (o) { return as.indexOf(o) >= 0 && at[o] }).length
+						var ou = ro.filter(function (o) {
+							if (as.indexOf(o) >= 0) return false
+							for (var i = 0; i < 6; i++) {
+								var ang = (o + i * 60) % 360
+								var found = false
+								for (var j = 0; j < 36; j++) {
+									var nr = info.r + (j % 3) - 1, nc = info.c + Math.floor(j / 3) - 1
+									if (nr + ',' + nc in tiles && angle(aa, ct(nr, nc)) === ang) { found = true; break }
+								}
+								if (found) return false
+							}
+							return true
+						}).length
+						var s2 = st * 100 + ou
+						if (s2 > b2) { b2 = s2; pickRot = rot2 }
+					})
+				}
+				info.rot = pickRot
+			}
+		}
+		for (var h2 in infos) {
+			var i2 = infos[h2], p2 = ct(i2.r, i2.c)
+			var file = (i2.ford ? RIVER_FORD_IMG : RIVER_IMG)[i2.shape]
+			var tf = i2.rot ? ' transform="rotate(' + i2.rot + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1) + ')"' : ''
+			s += '<image href="' + IMG + encodeURIComponent(file) + '" x="' + (p2.x - CD / 2).toFixed(1) + '" y="' + (p2.y - R).toFixed(1) + '" width="' + CD.toFixed(1) + '" height="' + (2 * R).toFixed(1) + '"' + tf + '/>'
+		}
+		// 算子
+		var SC = { 1: '#8a5a2b', 2: '#4e6f92' }
+		;(m.units || []).forEach(function (u) {
+			var rc = u.hex.split(',').map(Number)
+			var p = ct(rc[0], rc[1])
+			if (u.leader) {
+				s += '<rect x="' + (p.x - 12.5).toFixed(1) + '" y="' + (p.y - 9.5).toFixed(1) + '" width="25" height="19" rx="3.5" fill="#e8cf8f" stroke="#6b4f14" stroke-width="1.4"/>'
+				s += '<path d="M ' + (p.x - 7).toFixed(1) + ' ' + (p.y + 4).toFixed(1) + ' Q ' + p.x.toFixed(1) + ' ' + (p.y - 9).toFixed(1) + ' ' + (p.x + 7).toFixed(1) + ' ' + (p.y + 4).toFixed(1) + '" fill="none" stroke="#6b4f14" stroke-width="2.1"/>'
+				return
+			}
+			var light = /Light|Auxilia|Slinger|Chariot \(Light\)|Barbarian/.test(u.type)
+			var heavy = /Heavy|Elephant|Sacred Band|Silver Shields|Tenth Legion|Immortals/.test(u.type)
+			var kind = light ? 'light' : heavy ? 'heavy' : 'medium'
+			var col = SC[u.side] || '#666'
+			s += '<rect x="' + (p.x - 15).toFixed(1) + '" y="' + (p.y - 10.5).toFixed(1) + '" width="30" height="21" rx="3" fill="' + col + '" stroke="#20242e" stroke-width="1.1"/>'
+			if (kind === 'light') {
+				s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="6.4" fill="#4f9a4f" stroke="#fff" stroke-width="0.9"/>'
+			} else if (kind === 'heavy') {
+				s += '<rect x="' + (p.x - 6).toFixed(1) + '" y="' + (p.y - 6).toFixed(1) + '" width="12" height="12" rx="1.2" fill="#b03a30" stroke="#fff" stroke-width="0.9"/>'
+			} else {
+				s += '<polygon points="' + p.x.toFixed(1) + ',' + (p.y - 6.8).toFixed(1) + ' ' + (p.x + 6.2).toFixed(1) + ',' + (p.y + 5.4).toFixed(1) + ' ' + (p.x - 6.2).toFixed(1) + ',' + (p.y + 5.4).toFixed(1) + '" fill="#3f5fc4" stroke="#fff" stroke-width="0.9"/>'
+			}
+		})
+		s += '</svg>'
+		return s
+	}
+	function hexPts(x, y, R) {
+		var pts = []
+		for (var i = 0; i < 6; i++) {
+			var a = Math.PI / 180 * (60 * i - 30)
+			pts.push((x + R * Math.cos(a)).toFixed(1) + ',' + (y + R * Math.sin(a)).toFixed(1))
+		}
+		return pts.join(' ')
+	}
+
+	function selectGroup(gi) {
+		curGroup = gi
+		;[].forEach.call(gbox.children, function (b, i) { b.classList.toggle('sel', i === gi) })
+		sbox.innerHTML = ''
+		groups[gi].opts.forEach(function (o) {
+			var b = document.createElement('button')
+			b.type = 'button'
+			b.className = 'cca_pick_btn' + (o.v === hid.value ? ' sel' : '')
+			b.textContent = o.t
+			b.onclick = function () {
+				hid.value = o.v
+				;[].forEach.call(sbox.children, function (x) { x.classList.remove('sel') })
+				b.classList.add('sel')
+				updateHint()
+				refreshThumb()
+			}
+			sbox.appendChild(b)
+		})
+		sceneRow.style.display = ''
+		updateHint()
+		refreshThumb()
+	}
+	function updateHint() {
+		hint.textContent = '已选择：' + groups[curGroup].label + ' → ' + (hid.value || '')
+	}
+	groups.forEach(function (g, gi) {
+		var b = document.createElement('button')
+		b.type = 'button'
+		b.className = 'cca_pick_btn' + (gi === curGroup ? ' sel' : '')
+		b.textContent = g.label + '（' + g.opts.length + '）'
+		b.onclick = function () { selectGroup(gi) }
+		gbox.appendChild(b)
+	})
+
+	document.getElementById('cca_rand').onclick = function () {
+		var pick = flat[Math.floor(Math.random() * flat.length)]
+		var gi = groups.findIndex(function (g) { return g.opts.some(function (o) { return o.v === pick.v }) })
+		selectGroup(gi)
+		;[].forEach.call(sbox.children, function (b) { if (b.textContent === pick.t) b.click() })
+	}
+	function goTo(delta) {
+		var cur = flat.findIndex(function (o) { return o.v === hid.value })
+		var idx = (cur + delta + flat.length) % flat.length
+		var pick = flat[idx]
+		var gi = groups.findIndex(function (g) { return g.opts.some(function (o) { return o.v === pick.v }) })
+		selectGroup(gi)
+		;[].forEach.call(sbox.children, function (b) { if (b.textContent === pick.t) b.click() })
+	}
+	document.getElementById('cca_prev').onclick = function () { goTo(-1) }
+	document.getElementById('cca_next').onclick = function () { goTo(1) }
+
+	function refreshThumb() {
+		if (!dirMap) { thumb.textContent = '地图预览加载中…'; return }
+		var dir = dirMap[hid.value]
+		if (!dir) { thumb.textContent = '无预览'; return }
+		thumb.innerHTML = '地图预览加载中…'
+		var load = mapCache[dir] ? Promise.resolve(mapCache[dir]) : fetch(APP_BASE + 'extracted/' + encodeURIComponent(dir) + '/map.json').then(function (r) { return r.json() })
+		load.then(function (m) {
+			mapCache[dir] = m
+			thumb.innerHTML = thumbSVG(m)
+			showDetails(m)
+		}).catch(function () { thumb.textContent = '预览不可用' })
+	}
+	function showDetails(m) {
+		var s1 = (m.sides && m.sides[1]) || {}, s2 = (m.sides && m.sides[2]) || {}
+		var rules = (m.rules || '').replace(/^Special Rules:\s*/, '')
+		var units = (m.units || []).length, terr = (m.tiles || []).filter(function (t) { return t.terrain !== 'open terrain' }).length
+		details.innerHTML =
+			'<div class="dt">' + esc(m.name) + '</div>' +
+			'<div class="armies"><span class="s1">' + esc(s1.army || '?') + '</span>：手牌 ' + (s1.hand || '?') + '，旗帜 ' + (s1.banners || '?') +
+			'　｜　<span class="s2">' + esc(s2.army || '?') + '</span>：手牌 ' + (s2.hand || '?') + '，旗帜 ' + (s2.banners || '?') + '</div>' +
+			'<div>部队 ' + units + '　地形 ' + terr + (m.edges && m.edges.length ? '　壁垒 ' + m.edges.length : '') + (s1.first || s2.first ? '' : '') + '</div>' +
+			(rules ? '<div class="rules"><b>特殊规则：</b>' + esc(rules) + '</div>' : '')
+	}
+	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+
+	var gi0 = groups.findIndex(function (g) { return g.opts.some(function (o) { return o.v === current }) })
+	selectGroup(gi0 < 0 ? 0 : gi0)
+})()
+</script>

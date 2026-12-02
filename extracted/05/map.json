@@ -1,0 +1,747 @@
+{
+ "cls": "fu",
+ "name": "Trebbia - 218 BC",
+ "sides": {
+  "1": {
+   "army": "Carthage",
+   "plural": "Carthaginians",
+   "adj": "Carthaginian",
+   "hand": 5,
+   "banners": 7,
+   "flags": {}
+  },
+  "2": {
+   "army": "Rome",
+   "plural": "Romans",
+   "adj": "Roman",
+   "hand": 5,
+   "banners": 7,
+   "flags": {
+    "b": true
+   }
+  }
+ },
+ "first": 2,
+ "units": [
+  {
+   "side": 1,
+   "hex": "8,1",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "8,2",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "8,3",
+   "type": "elephant",
+   "blocks": 2,
+   "name": "Elephant"
+  },
+  {
+   "side": 1,
+   "hex": "8,9",
+   "type": "elephant",
+   "blocks": 2,
+   "name": "Elephant"
+  },
+  {
+   "side": 1,
+   "hex": "8,10",
+   "type": "light_cavalry",
+   "blocks": 3,
+   "name": "Light Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "8,11",
+   "type": "light_cavalry",
+   "blocks": 3,
+   "name": "Light Cavalry"
+  },
+  {
+   "side": 1,
+   "hex": "8,11",
+   "leader": "Hanno",
+   "blocks": 1
+  },
+  {
+   "side": 1,
+   "hex": "7,3",
+   "type": "heavy_infantry",
+   "blocks": 4,
+   "name": "Heavy Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "7,3",
+   "leader": "Hannibal",
+   "blocks": 1
+  },
+  {
+   "side": 1,
+   "hex": "7,4",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 1,
+   "hex": "7,5",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "7,6",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "7,7",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 1,
+   "hex": "7,8",
+   "type": "heavy_infantry",
+   "blocks": 4,
+   "name": "Heavy Infantry"
+  },
+  {
+   "side": 1,
+   "hex": "6,4",
+   "type": "light_slinger",
+   "blocks": 4,
+   "name": "Light Slinger"
+  },
+  {
+   "side": 1,
+   "hex": "6,6",
+   "type": "light_slinger",
+   "blocks": 4,
+   "name": "Light Slinger"
+  },
+  {
+   "side": 1,
+   "hex": "6,8",
+   "type": "light_slinger",
+   "blocks": 4,
+   "name": "Light Slinger"
+  },
+  {
+   "side": 2,
+   "hex": "3,1",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "3,6",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "3,10",
+   "type": "light_infantry",
+   "blocks": 4,
+   "name": "Light Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "2,1",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "2,2",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 2,
+   "hex": "2,3",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "2,4",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "2,5",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "2,6",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "2,6",
+   "leader": "Sempronius",
+   "blocks": 1
+  },
+  {
+   "side": 2,
+   "hex": "2,7",
+   "type": "medium_infantry",
+   "blocks": 4,
+   "name": "Medium Infantry"
+  },
+  {
+   "side": 2,
+   "hex": "2,8",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "2,9",
+   "type": "auxilia",
+   "blocks": 4,
+   "name": "Auxilia"
+  },
+  {
+   "side": 2,
+   "hex": "2,10",
+   "type": "warrior",
+   "blocks": 4,
+   "name": "Warrior"
+  },
+  {
+   "side": 2,
+   "hex": "2,11",
+   "type": "medium_cavalry",
+   "blocks": 3,
+   "name": "Medium Cavalry"
+  },
+  {
+   "side": 2,
+   "hex": "1,5",
+   "type": "heavy_infantry",
+   "blocks": 4,
+   "name": "Heavy Infantry"
+  }
+ ],
+ "tiles": [
+  {
+   "hex": "0,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,6",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "0,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "0,12",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "1,6",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "1,7",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "1,8",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "1,9",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "1,10",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "1,11",
+   "terrain": "fordable river"
+  },
+  {
+   "hex": "2,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "2,12",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "3,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "4,12",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "5,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "6,12",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "7,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,0",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,1",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,2",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,3",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,4",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,5",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,6",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,7",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,8",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,9",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,10",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,11",
+   "terrain": "open terrain"
+  },
+  {
+   "hex": "8,12",
+   "terrain": "open terrain"
+  }
+ ],
+ "edges": [],
+ "dynamic": [
+  {
+   "cls": "cz",
+   "side": 1,
+   "type": null,
+   "leader": "Mago",
+   "line": 52
+  },
+  {
+   "cls": "dz",
+   "side": 1,
+   "type": "medium_cavalry",
+   "leader": null,
+   "line": 53
+  },
+  {
+   "cls": "dp",
+   "side": 1,
+   "type": "warrior",
+   "leader": null,
+   "line": 54
+  },
+  {
+   "cls": "dp",
+   "side": 1,
+   "type": "warrior",
+   "leader": null,
+   "line": 55
+  }
+ ],
+ "hooks": [
+  "onCard"
+ ],
+ "stackFixes": [],
+ "rules": "Special Rules: Mago's ambush may be ordered by playing a 'Leadership' card after the Carthaginian first turn. 'Inspired Leadership' force enters in the section as noted, 'Leadership Any Section' the force enters in the section of Carthaginian player's choice. Each of Mago's three units, 1 medium cavalry and the 2 medium warriors, are set onto a baseline hex on the Roman side of the battlefield. Mago may be placed with any of these units. This set on counts as the first hex of movement for a unit this turn. Should these units have to retreat, they must retreat toward the Carthaginian side of the battlefield.",
+ "dir": "05",
+ "group": "基础战役（Core）"
+}
